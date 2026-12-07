@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Strikers — Mini Soccer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #0b1220; font-family: 'Segoe UI', Arial, sans-serif; overflow: hidden; }
+  #wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 10px; }
+  h1 { color: #fff; font-size: 22px; letter-spacing: 2px; }
+  h1 span { color: #38bdf8; }
+  #board { display: flex; gap: 18px; align-items: center; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 8px 22px; color: #fff; }
+  .team { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+  .dot.blue { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+  .dot.red { background: #f87171; box-shadow: 0 0 8px #f87171; }
+  #clock { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 2px 14px; }
+  #score { font-size: 24px; font-weight: 800; }
+  #cv { border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.6); cursor: crosshair; background: #16a34a; }
+  #hint { color: #94a3b8; font-size: 13px; text-align: center; line-height: 1.6; }
+  #hint b { color: #e2e8f0; }
+  #overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,.72); z-index: 10; }
+  #panel { background: #111827; border: 1px solid #334155; border-radius: 16px; padding: 28px 40px; text-align: center; color: #fff; }
+  #panel h2 { font-size: 30px; margin-bottom: 8px; }
+  #panel p { color: #94a3b8; margin-bottom: 18px; font-size: 15px; }
+  #panel button { background: #38bdf8; color: #082f49; border: 0; font-weight: 800; font-size: 16px; padding: 10px 26px; border-radius: 999px; cursor: pointer; }
+  #panel button:hover { background: #7dd3fc; }
+  #stage { position: relative; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>NEON <span>STRIKERS</span> &middot; MINI SOCCER</h1>
+  <div id="board">
+    <div class="team"><span class="dot blue"></span> YOU <span id="score">0 - 0</span> <span class="dot red"></span> RIVALS</div>
+    <div id="clock">02:00</div>
+  </div>
+  <div id="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+    <div id="overlay"><div id="panel">
+      <h2 id="endTitle">Full Time!</h2>
+      <p id="endText"></p>
+      <button onclick="restart()">Play Again</button>
+    </div></div>
+  </div>
+  <div id="hint"><b>WASD / Arrow keys</b> move &nbsp;&middot;&nbsp; <b>Space</b> shoot &nbsp;&middot;&nbsp; <b>Shift</b> sprint &nbsp;&middot;&nbsp; <b>Click</b> pass to teammate &nbsp;&middot;&nbsp; First to the final whistle wins. 2-minute match.</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
